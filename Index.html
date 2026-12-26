@@ -1,0 +1,137 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Video Studio</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #101018;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+header {
+  padding: 22px;
+  background: #191925;
+  border-bottom: 1px solid #303044;
+  font-size: 23px;
+  font-weight: bold;
+}
+header span { color: #a78bfa; }
+main {
+  max-width: 750px;
+  margin: 40px auto;
+  padding: 20px;
+}
+.panel {
+  background: #1b1b29;
+  padding: 25px;
+  border-radius: 15px;
+  border: 1px solid #343448;
+}
+h1 { font-size: 28px; }
+p { color: #aaaabc; line-height: 1.6; }
+label {
+  display: block;
+  margin: 20px 0 8px;
+  font-weight: bold;
+}
+textarea, select {
+  width: 100%;
+  padding: 14px;
+  border-radius: 9px;
+  border: 1px solid #414155;
+  background: #11111b;
+  color: white;
+  font-size: 15px;
+}
+textarea { height: 110px; resize: vertical; }
+button {
+  width: 100%;
+  padding: 15px;
+  margin-top: 20px;
+  border: 0;
+  border-radius: 9px;
+  background: #8b5cf6;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+button:hover { background: #7545df; }
+#result {
+  display: none;
+  margin-top: 20px;
+  padding: 15px;
+  background: #29243b;
+  border-radius: 9px;
+}
+footer {
+  text-align: center;
+  color: #777;
+  padding: 30px;
+}
+</style>
+</head>
+<body>
+
+<header>✨ AI <span>VIDEO STUDIO</span></header>
+
+<main>
+<div class="panel">
+<h1>Create your AI videos</h1>
+<p>Welcome to your personal AI video studio.
+Create original videos featuring fictional adult characters.</p>
+
+<label>Describe your video</label>
+<textarea id="prompt"
+placeholder="Describe your fictional characters, setting, camera angle and lighting..."></textarea>
+
+<label>Video style</label>
+<select id="style">
+<option>Cinematic</option>
+<option>Realistic</option>
+<option>Fantasy</option>
+<option>Animation</option>
+</select>
+
+<label>Video length</label>
+<select id="length">
+<option>5 seconds</option>
+<option>10 seconds</option>
+<option>15 seconds</option>
+</select>
+
+<button onclick="generate()">Create video</button>
+
+<div id="result">
+<strong>Studio preview</strong>
+<p id="message"></p>
+</div>
+</div>
+</main>
+
+<footer>AI Video Studio © 2026</footer>
+
+<script>
+function generate() {
+  const prompt = document.getElementById("prompt").value.trim();
+  const result = document.getElementById("result");
+  const message = document.getElementById("message");
+
+  if (!prompt) {
+    alert("Please describe your video first.");
+    return;
+  }
+
+  result.style.display = "block";
+  message.textContent =
+    "Your video brief is ready. Connect a compatible video-generation engine to render it.";
+}
+</script>
+
+</body>
+</html>
